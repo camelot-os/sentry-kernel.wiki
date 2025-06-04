@@ -69,7 +69,7 @@ There is, in SMP mode, a constraint to ensure that such a job never spawn two th
 The goal in Sentry is to support, to begin with, the easy `FIFO/RRMQ` hierarchical scheduling policy. At FIFO level scheduler, domain schedulers are schedule, using domain id as priority (the higher the bigger for example, to stays homogeneous with the RRMQ priority model).
 FIFO scheduling do not hold quantum notion, and means that a higher domain always consume the CPU core while there is at least one task eligible. In this model, only long-period short-cost tasks can be considered without generating a huge impact on the overall system reactivity.
 
-In a second time, the notion of TDM scheduling with a easy time framing model can be considered, with the very same number of time partitions as number of domain. This means that each domain is executed exaclty in one single time partition of the global time frame. No job domain switching is considered here.
+In a second time, the notion of TDM scheduling with a easy time framing model can be considered, with the very same number of time partitions as number of domain. This means that each domain is executed exaclty in one single time partition of the global time frame. No job domain switching is considered here. The time frame can be calculcated as the sum of the time partitions duration. A shortcut can also be considered in a basic ordering of domains, from the highest to the lowest. Alhtough, this (easy) model is not the smarter in various cases. 
 
 To continue with, if the SMP support is integrated to Sentry (for some multi-core RV32 or Thumbv7/8m SoCs) is integrated, the per-core time framing will be required (by mirroring to start with, by per-core time frame as an enhancement.
 
